@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="title-icon">📊</span>
+                    Smart Task Analyzer
+                </h1>
+                <p class="subtitle">Intelligently prioritize and organize your tasks</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- TASK INPUT SECTION -->
+            <section class="input-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Add Task</h2>
+                        <p class="card-description">Add tasks one by one or paste a JSON array</p>
+                    </div>
+
+                    <form id="taskForm" class="task-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="title">Task Title</label>
+                                <input type="text" id="title" placeholder="Enter task title" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="due_date">Due Date</label>
+                                <input type="date" id="due_date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="estimated_hours">Estimated Hours</label>
+                                <input type="number" id="estimated_hours" placeholder="e.g., 4" min="0" step="0.5" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="importance">Importance (1-10)</label>
+                                <input type="number" id="importance" placeholder="1-10" min="1" max="10" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="dependencies">Dependencies</label>
+                                <input type="text" id="dependencies" placeholder="Comma-separated task titles (optional)">
+                                <small>Enter task titles that must be completed before this task</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">➕</span>
+                            Add Task
+                        </button>
+                    </form>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="json-section">
+                        <h3>Paste JSON Task List</h3>
+                        <textarea id="jsonInput" class="json-input" placeholder='[ { "title": "Task 1", "due_date": "2024-12-31", "estimated_hours": 5, "importance": 8, "dependencies": [] } ]'></textarea>
+                    </div>
+                </div>
+
+                <div class="card strategy-card">
+                    <div class="card-header">
+                        <h2>Analysis Settings</h2>
+                    </div>
+                    <div class="strategy-group">
+                        <label for="strategy">Scoring Strategy</label>
+                        <select id="strategy" class="strategy-select">
+                            <option value="smart_balance">Smart Balance</option>
+                            <option value="fastest">Fastest Wins</option>
+                            <option value="high_impact">High Impact</option>
+                            <option value="deadline">Deadline Driven</option>
+                        </select>
+                        <p class="strategy-description" id="strategyDescription">
+                            Balances importance, deadlines, and effort for optimal task ordering
+                        </p>
+                    </div>
+                    <button id="analyzeBtn" class="btn btn-analyze">
+                        <span class="btn-icon">🚀</span>
+                        Analyze Tasks
+                    </button>
+                </div>
+            </section>
+
+            <!-- LOADING STATE -->
+            <div id="loadingState" class="loading-container hidden">
+                <div class="spinner"></div>
+                <p>Analyzing your tasks...</p>
+            </div>
+
+            <!-- ERROR STATE -->
+            <div id="errorState" class="error-container hidden">
+                <div class="error-content">
+                    <span class="error-icon">⚠️</span>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+
+            <!-- OUTPUT SECTION -->
+            <section id="results" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <p class="results-count" id="resultsCount"></p>
+                </div>
+                <div id="resultsContainer" class="results-container"></div>
+            </section>
+        </main>
+
+        <div id="taskCounter" class="task-counter hidden">
+            <span id="taskCount">0</span> task(s) added
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
