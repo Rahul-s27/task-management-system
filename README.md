@@ -34,7 +34,7 @@ task-analyzer/
 
 ```bash
 # Clone the repository
-git clone <repo-url>
+git clone https://github.com/Rahul-s27/task-management-system
 cd task-analyzer
 
 # Create and activate virtual environment
